@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Fátima - 2 Meses</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: #0d1b2a url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 19, 43, 0.4);
+            z-index: 1;
+            pointer-events: none;
+        }
+        header {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 30px;
+            z-index: 2;
+        }
+        h1 {
+            font-size: 3rem;
+            color: #f1c40f;
+            text-shadow: 0px 0px 15px rgba(241, 196, 15, 0.8), 2px 2px 4px #000;
+            font-family: 'Georgia', serif;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 10px rgba(241, 196, 15, 0.8); }
+            100% { transform: scale(1.05); text-shadow: 0 0 25px rgba(241, 196, 15, 1); }
+        }
+        .center-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            margin-bottom: 40px;
+        }
+        .moon-box {
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle at 30% 30%, #fffde1, #f4e899, #d1bc4d);
+            border-radius: 50%;
+            box-shadow: 0 0 40px 15px rgba(244, 232, 153, 0.7), inset -10px -10px 20px rgba(0,0,0,0.2);
+            animation: spin 15s linear infinite;
+            position: relative;
+        }
+        .moon-crater1 {
+            position: absolute; width: 25px; height: 20px; background: rgba(209, 188, 77, 0.4); border-radius: 50%; top: 30px; left: 40px; box-shadow: inset 2px 2px 2px rgba(0,0,0,0.1);
+        }
+        .moon-crater2 {
+            position: absolute; width: 18px; height: 18px; background: rgba(209, 188, 77, 0.4); border-radius: 50%; top: 80px; left: 30px;
+        }
+        .moon-crater3 {
+            position: absolute; width: 30px; height: 15px; background: rgba(209, 188, 77, 0.4); border-radius: 50%; top: 60px; left: 80px;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+            max-width: 1000px;
+            z-index: 2;
+            padding: 10px;
+        }
+        .card {
+            flex: 1 1 350px;
+            max-width: 450px;
+            min-height: 280px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.4s, box-shadow 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        .romantic-card {
+            background: linear-gradient(135deg, rgba(253, 251, 247, 0.95), rgba(245, 235, 215, 0.95));
+            border: 2px solid #dfc48c;
+            color: #2c3e50;
+        }
+        .romantic-card:hover {
+            box-shadow: 0 15px 35px rgba(223, 196, 140, 0.4);
+        }
+        .romantic-card h2 {
+            font-family: 'Georgia', serif;
+            color: #8e44ad;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #dfc48c;
+            padding-bottom: 8px;
+            font-size: 1.5rem;
+        }
+        .romantic-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        .wakanda-card {
+            background: linear-gradient(135deg, rgba(20, 10, 35, 0.95), rgba(45, 20, 75, 0.95));
+            border: 2px solid #00ffcc;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+        }
+        .wakanda-card:hover {
+            box-shadow: 0 15px 35px rgba(0, 255, 204, 0.5);
+        }
+        .wakanda-card h2 {
+            font-family: 'Impact', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #00ffcc;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.6);
+            border-bottom: 2px solid #8e44ad;
+            padding-bottom: 8px;
+            font-size: 1.5rem;
+        }
+        .wakanda-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .wakanda-accent {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 0.8rem;
+            color: #8e44ad;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        footer {
+            margin-top: auto;
+            padding: 30px 0;
+            font-size: 0.9rem;
+            z-index: 2;
+            color: rgba(255,255,255,0.7);
+            text-shadow: 1px 1px 2px #000;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .cards-container { flex-direction: column; align-items: center; }
+            .card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <header>
+        <h1>Fátima</h1>
+    </header>
+
+    <div class="center-container">
+        <div class="moon-box">
+            <div class="moon-crater1"></div>
+            <div class="moon-crater2"></div>
+            <div class="moon-crater3"></div>
+        </div>
+    </div>
+
+    <div class="cards-container">
+        <div class="card romantic-card">
+            <h2>Nossa História ✨</h2>
+            <p>Tudo começou em 2024. No início, éramos apenas bons amigos, partilhando conversas e momentos simples. O tempo passou e o que era amizade transformou-se em algo muito mais forte. Hoje, somos namorados e celebramos com muita alegria o nosso segundo mês juntos!</p>
+        </div>
+
+        <div class="card wakanda-card">
+            <h2>Registo de Wakanda 🐾</h2>
+            <p><strong>Arquivo de Memórias:</strong> Nosso primeiro beijo foi no dia <strong>20 de maio de 2026</strong>, no pátio da escola. Aconteceu enquanto assistias ao meu jogo de futebol... aquele jogo marcante onde, mesmo dando o meu máximo, não marquei nenhum golo. Mas o verdadeiro prémio do dia foi ter-te comigo.</p>
+            <div class="wakanda-accent">WAKANDA FOREVER</div>
+        </div>
+    </div>
+
+    <footer>
+        Feliz 2 Meses de Namoro! ❤️
+    </footer>
+</body>
+</html>
